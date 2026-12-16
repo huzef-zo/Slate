@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c-paper: #f6f4ee;
+  --c-paper2: #ece7da;
+  --c-surface: #ffffff;
+  --c-line: #e7e2d6;
+  --c-fg: #0b0c10;
+  --c-soft: #6e7178;
+  --c-accent: #0b0c10;
+  --c-accent-ink: #ffffff;
+}
+
+.dark {
+  --c-paper: #12141b;
+  --c-paper2: #171a23;
+  --c-surface: #1c1f2a;
+  --c-line: #2a2e3c;
+  --c-fg: #f0efe9;
+  --c-soft: #9aa0ac;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: #e9e5da;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+}
+
+html.dark body {
+  background: #05060a;
+}
+
+/* Custom scrollbars everywhere — thin, accent thumb on ink track. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-accent) #0b0c10;
+}
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0c10;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--c-accent);
+  border-radius: 999px;
+}
+
+/* Hold-to-reveal PIN — block the Android long-press callout menu. */
+.no-callout {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.dark input[type="date"] {
+  color-scheme: dark;
+}
+
+input[type="color"] {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+input[type="color"]::-webkit-color-swatch {
+  border: 1.5px solid var(--c-line);
+  border-radius: 10px;
+}
